@@ -19,16 +19,6 @@ const posts = defineCollection({
   }),
 });
 
-const til = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/til' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    tags: z.array(z.string()),
-    source: z.string().url().optional(),
-  }),
-});
-
 const references = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/references' }),
   schema: z.object({
@@ -47,7 +37,10 @@ const notes = defineCollection({
   schema: z.object({
     title: z.string(),
     category: z.array(z.string()),
+    date: date.optional(),
+    tags: z.array(z.string()).optional(),
+    source: z.string().url().optional(),
   }),
 });
 
-export const collections = { posts, til, references, notes };
+export const collections = { posts, references, notes };

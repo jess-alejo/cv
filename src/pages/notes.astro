@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 
 const entries = (await getCollection('notes'))
@@ -61,6 +62,19 @@ const notesData = await Promise.all(
                 ))}
               </div>
               <h3 class="resume-position-title note-card-title">{entry.data.title}</h3>
+              {(entry.data.date || entry.data.tags) && (
+                <div class="d-flex flex-wrap align-items-center gap-2 small">
+                  {entry.data.date && <FormattedDate date={entry.data.date} />}
+                  {entry.data.tags?.map(tag => (
+                    <span class="badge tag-badge">{tag}</span>
+                  ))}
+                </div>
+              )}
+              {entry.data.source && (
+                <a href={entry.data.source} target="_blank" class="small text-break">
+                  <i class="bi bi-link-45deg me-1"></i>{entry.data.source}
+                </a>
+              )}
               <div class="resume-summary-desc note-card-body">
                 <Content />
               </div>
