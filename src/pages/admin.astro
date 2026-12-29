@@ -5,6 +5,11 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- The GitHub token is stored on this page, so only run scripts from this site -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>Admin - JEA</title>
