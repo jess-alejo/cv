@@ -1,9 +1,17 @@
 ---
-const pathname = Astro.url.pathname;
+const links = [
+  { href: '/posts', label: 'Posts' },
+  { href: '/notes', label: 'Notes' },
+  { href: '/references', label: 'References' },
+  { href: '/about', label: 'About' },
+];
+const { pathname } = Astro.url;
 ---
-<nav class="site-nav text-center py-2">
-  <a href="/" class:list={['nav-link', { active: pathname === '/' }]}>Resume</a>
-  <a href="/til" class:list={['nav-link', { active: pathname.startsWith('/til') }]}>TIL</a>
-  <a href="/references" class:list={['nav-link', { active: pathname === '/references' }]}>References</a>
-  <a href="/notes" class:list={['nav-link', { active: pathname.startsWith('/notes') }]}>Notes</a>
+<nav class="site-nav text-center py-2" aria-label="Main">
+  {links.map(({ href, label }) => {
+    const active = pathname.startsWith(href);
+    return (
+      <a href={href} class:list={['nav-link', { active }]} aria-current={active ? 'page' : undefined}>{label}</a>
+    );
+  })}
 </nav>
