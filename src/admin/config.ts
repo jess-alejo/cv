@@ -1,5 +1,12 @@
 import type { CmsConfig } from '@sveltia/cms';
 
+// type: 'url' alone accepts spaces and javascript: links
+const url = {
+  widget: 'string' as const,
+  type: 'url' as const,
+  pattern: ['^https?://\\S+$', 'Enter a full http(s) URL without spaces.'] as [string, string],
+};
+
 // Keep the fields in sync with src/content.config.ts
 export const config: CmsConfig = {
   load_config_file: false,
@@ -12,7 +19,10 @@ export const config: CmsConfig = {
   media_folder: 'public/uploads',
   public_folder: '/uploads',
   slug: { encoding: 'ascii', clean_accents: true },
-  output: { omit_empty_optional_fields: true },
+  output: {
+    omit_empty_optional_fields: true,
+    yaml: { quote: 'double' }, // unquoted text like 2026-12-29 would be read as a date
+  },
   collections: [
     {
       name: 'posts',
@@ -42,7 +52,7 @@ export const config: CmsConfig = {
           summary: '{{title}}',
           fields: [
             { name: 'title', label: 'Title', widget: 'string' },
-            { name: 'url', label: 'URL', widget: 'string', type: 'url' },
+            { name: 'url', label: 'URL', ...url },
           ],
         },
         { name: 'body', label: 'Body', widget: 'markdown', required: false, hint: 'Optional. Shown on the Posts page after the outline.' },
@@ -67,7 +77,7 @@ export const config: CmsConfig = {
         },
         { name: 'date', label: 'Date', widget: 'datetime', type: 'date', format: 'YYYY-MM-DD', required: false },
         { name: 'tags', label: 'Tags', label_singular: 'Tag', widget: 'list', required: false, hint: 'One per row.' },
-        { name: 'source', label: 'Source URL', widget: 'string', type: 'url', required: false },
+        { name: 'source', label: 'Source URL', ...url, required: false },
         { name: 'body', label: 'Body', widget: 'markdown' },
       ],
     },
@@ -92,7 +102,7 @@ export const config: CmsConfig = {
           summary: '{{title}}',
           fields: [
             { name: 'title', label: 'Title', widget: 'string' },
-            { name: 'url', label: 'URL', widget: 'string', type: 'url' },
+            { name: 'url', label: 'URL', ...url },
             { name: 'description', label: 'Description', widget: 'string', required: false },
           ],
         },
