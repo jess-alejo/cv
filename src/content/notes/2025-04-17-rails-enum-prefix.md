@@ -1,5 +1,6 @@
 ---
 title: "Rails enum with _prefix: true avoids method name collisions"
+category: ["TIL"]
 date: 2025-04-17
 tags: ["ruby", "rails"]
 source: "https://api.rubyonrails.org/classes/ActiveRecord/Enum.html"

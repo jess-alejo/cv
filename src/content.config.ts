@@ -2,13 +2,24 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const til = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/til' }),
+// z.coerce.date() alone turns a blank date into 1970 instead of failing
+const date = z.date().or(z.string().pipe(z.coerce.date()));
+const text = z.string().trim().min(1);
+
+// A CMS can save an optional field left blank as '' or null
+const blankToUndefined = (value: unknown) => (value === '' || value === null ? undefined : value);
+
+const posts = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
   schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    tags: z.array(z.string()),
-    source: z.string().url().optional(),
+    title: text,
+    date,
+    hook: text,
+    outline: z.array(text).min(1),
+    sources: z.array(z.object({
+      title: text,
+      url: z.string().url(),
+    })).min(1),
   }),
 });
 
@@ -30,7 +41,10 @@ const notes = defineCollection({
   schema: z.object({
     title: z.string(),
     category: z.array(z.string()),
+    date: z.preprocess(blankToUndefined, date.optional()),
+    tags: z.preprocess(blankToUndefined, z.array(z.string()).optional()),
+    source: z.preprocess(blankToUndefined, z.string().url().optional()),
   }),
 });
 
-export const collections = { til, references, notes };
+export const collections = { posts, references, notes };
