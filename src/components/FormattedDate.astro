@@ -1,0 +1,9 @@
+---
+interface Props {
+  date: Date;
+}
+const { date } = Astro.props;
+---
+<time class="resume-position-time" datetime={date.toISOString()}>
+  {date.toLocaleDateString('en-PH', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}
+</time>
