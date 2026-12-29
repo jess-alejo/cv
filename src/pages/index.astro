@@ -1,41 +1,72 @@
 ---
-import { getCollection } from 'astro:content';
-import FormattedDate from '../components/FormattedDate.astro';
+import PostCard from '../components/PostCard.astro';
 import PageLayout from '../layouts/PageLayout.astro';
+import { getPosts } from '../lib/posts';
 
-const posts = (await getCollection('posts'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 5);
+const perPage = 3;
+const posts = (await getPosts()).slice(0, 9);
 ---
 <PageLayout title="JEA - Software Developer">
   {posts.length === 0 ? (
     <p class="text-center" style="color: var(--bs-secondary-color, #a5b3ce)">No posts yet. Check back soon!</p>
   ) : (
-    <section id="latest-posts" class="carousel slide" aria-labelledby="latest-posts-heading">
+    <section id="latest-posts" data-per-page={perPage} aria-labelledby="latest-posts-heading">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h3 id="latest-posts-heading" class="resume-section-heading text-uppercase mb-0">Latest Posts</h3>
-        {posts.length > 1 && (
+        {posts.length > perPage && (
           <div class="d-flex gap-2">
-            <button type="button" class="btn btn-sm btn-outline-light text-nowrap px-2 px-sm-4" data-bs-target="#latest-posts" data-bs-slide="prev" aria-label="Previous post">
+            <button type="button" class="btn btn-sm btn-outline-light text-nowrap px-2 px-sm-4 disabled" data-step="-1" aria-disabled="true" aria-label="Previous posts">
               <i class="bi bi-chevron-left" aria-hidden="true"></i> Previous
             </button>
-            <button type="button" class="btn btn-sm btn-outline-light text-nowrap px-2 px-sm-4" data-bs-target="#latest-posts" data-bs-slide="next" aria-label="Next post">
+            <button type="button" class="btn btn-sm btn-outline-light text-nowrap px-2 px-sm-4" data-step="1" aria-disabled="false" aria-label="Next posts">
               Next <i class="bi bi-chevron-right" aria-hidden="true"></i>
             </button>
           </div>
         )}
       </div>
 
-      <div class="carousel-inner" aria-live="polite">
+      <div class="row g-4">
         {posts.map((post, index) => (
-          <article class:list={['carousel-item', 'p-1', 'text-break', { active: index === 0 }]}>
-            <FormattedDate date={post.data.date} />
-            <h4 class="resume-position-title mt-1 mb-2">{post.data.title}</h4>
-            <p>{post.data.hook}</p>
-            <a href={`/posts#${post.id}`} aria-label={`Read more: ${post.data.title}`}>Read more</a>
-          </article>
+          <div class="col-12 col-md-6 col-lg-4" data-post hidden={index >= perPage}>
+            <PostCard {post} heading="h4" />
+          </div>
         ))}
       </div>
+      <p class="visually-hidden" role="status"></p>
+
+      <a class="d-inline-block mt-4" href="/posts">View all posts</a>
     </section>
   )}
 </PageLayout>
+
+<script>
+  const section = document.getElementById('latest-posts');
+  const buttons = section?.querySelectorAll<HTMLButtonElement>('[data-step]');
+
+  if (section && buttons?.length) {
+    const cards = section.querySelectorAll<HTMLElement>('[data-post]');
+    const status = section.querySelector('[role="status"]')!;
+    const perPage = Number(section.dataset.perPage);
+    let start = 0;
+
+    const canMove = (step: number) => start + step >= 0 && start + step < cards.length;
+
+    buttons.forEach((button) => {
+      const step = Number(button.dataset.step) * perPage;
+
+      button.addEventListener('click', () => {
+        if (!canMove(step)) return;
+        start += step;
+        cards.forEach((card, index) => (card.hidden = index < start || index >= start + perPage));
+        status.textContent = `Page ${start / perPage + 1} of ${Math.ceil(cards.length / perPage)}`;
+
+        // aria-disabled instead of disabled, so the button keeps keyboard focus
+        buttons.forEach((other) => {
+          const enabled = canMove(Number(other.dataset.step) * perPage);
+          other.classList.toggle('disabled', !enabled);
+          other.setAttribute('aria-disabled', String(!enabled));
+        });
+      });
+    });
+  }
+</script>
