@@ -34,7 +34,7 @@ export const config: CmsConfig = {
       fields: [
         { name: 'title', label: 'Title', widget: 'string' },
         { name: 'date', label: 'Date', widget: 'datetime', type: 'date', format: 'YYYY-MM-DD', default: '{{now}}' },
-        { name: 'hook', label: 'Hook', widget: 'text', hint: 'One or two sentences. Shown on the homepage.' },
+        { name: 'hook', label: 'Hook', widget: 'text', hint: "One or two sentences. Shown on the post card and the post's own page." },
         {
           name: 'outline',
           label: 'Outline',
@@ -55,7 +55,7 @@ export const config: CmsConfig = {
             { name: 'url', label: 'URL', ...url },
           ],
         },
-        { name: 'body', label: 'Body', widget: 'markdown', required: false, hint: 'Optional. Shown on the Posts page after the outline.' },
+        { name: 'body', label: 'Body', widget: 'markdown', required: false, hint: "Optional. Shown on the post's own page after the outline." },
       ],
     },
     {

@@ -79,7 +79,25 @@
   text-decoration: none;
 }
 
-/* Smooth scrolling can miss the target of a /posts#id link when the web font loads mid-scroll */
-:root {
-  scroll-behavior: auto;
+/* Note and post cards */
+.entry-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 0.15s;
+}
+.entry-card:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.entry-card-title {
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+.entry-card-body {
+  flex: 1;
+  font-size: 0.9rem;
 }

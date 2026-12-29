@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  heading?: 'h3' | 'h4';
+}
+const { post, heading: Heading = 'h3' } = Astro.props;
+---
+<article class="entry-card h-100 text-break">
+  <FormattedDate date={post.data.date} />
+  <Heading class="resume-position-title entry-card-title">{post.data.title}</Heading>
+  <p class="entry-card-body mb-0">{post.data.hook}</p>
+  <a class="small" href={`/posts/${post.id}`} aria-label={`Read more: ${post.data.title}`}>Read more</a>
+</article>
