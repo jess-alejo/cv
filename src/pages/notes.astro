@@ -62,7 +62,7 @@ const notesData = await Promise.all(
                 ))}
               </div>
               <h3 class="resume-position-title note-card-title">{entry.data.title}</h3>
-              {(entry.data.date || entry.data.tags) && (
+              {(entry.data.date || entry.data.tags?.length > 0) && (
                 <div class="d-flex flex-wrap align-items-center gap-2 small">
                   {entry.data.date && <FormattedDate date={entry.data.date} />}
                   {entry.data.tags?.map(tag => (
