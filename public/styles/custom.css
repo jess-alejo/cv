@@ -78,3 +78,8 @@
   color: inherit;
   text-decoration: none;
 }
+
+/* Smooth scrolling can miss the target of a /posts#id link when the web font loads mid-scroll */
+:root {
+  scroll-behavior: auto;
+}
