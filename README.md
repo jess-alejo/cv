@@ -13,8 +13,8 @@ npm run preview   # preview the production build locally
 
 ## Structure
 
-- `src/pages/` — resume home page plus TIL, References, and Notes pages
-- `src/content/` — Markdown/JSON content for the TIL, References, and Notes collections
+- `src/pages/` — home page with the latest posts, plus Posts, Notes, References, and About (resume) pages
+- `src/content/` — Markdown/JSON content for the Posts, Notes, and References collections
 - `src/layouts/`, `src/components/` — shared Astro layouts and components
 - `public/` — static assets (styles, images, favicon, CNAME) copied as-is to the build output
 
