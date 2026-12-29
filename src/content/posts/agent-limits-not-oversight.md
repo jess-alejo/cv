@@ -12,6 +12,8 @@ outline:
 sources:
   - title: "METR: Independent Assessment of Anthropic's Agent Control and Monitoring Systems"
     url: "https://www.lesswrong.com/posts/N3LHaPaHHyny4oGNd/independent-assessment-of-anthropic-s-agent-control-and"
+  - title: "METR: Full control assessment report"
+    url: "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
   - title: "The New Stack: METR and Anthropic agent monitoring"
     url: "https://thenewstack.io/metr-anthropic-agent-monitoring/"
   - title: "SecurityWeek: Mistral AI Discloses Security Breach Affecting Vibe Users"
