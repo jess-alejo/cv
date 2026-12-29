@@ -55,13 +55,13 @@ const notesData = await Promise.all(
             data-category={JSON.stringify(entry.data.category)}
             data-body={entry.body?.toLowerCase() ?? ''}
           >
-            <article class="note-card h-100">
+            <article class="entry-card h-100">
               <div class="note-card-header d-flex flex-wrap gap-1">
                 {entry.data.category.map(cat => (
                   <span class="badge notes-category-badge">{cat}</span>
                 ))}
               </div>
-              <h3 class="resume-position-title note-card-title">{entry.data.title}</h3>
+              <h3 class="resume-position-title entry-card-title">{entry.data.title}</h3>
               {(entry.data.date || entry.data.tags?.length > 0) && (
                 <div class="d-flex flex-wrap align-items-center gap-2 small">
                   {entry.data.date && <FormattedDate date={entry.data.date} />}
@@ -75,7 +75,7 @@ const notesData = await Promise.all(
                   <i class="bi bi-link-45deg me-1"></i>{entry.data.source}
                 </a>
               )}
-              <div class="resume-summary-desc note-card-body">
+              <div class="resume-summary-desc entry-card-body">
                 <Content />
               </div>
             </article>
@@ -138,33 +138,8 @@ const notesData = await Promise.all(
     font-size: 0.75rem;
   }
 
-  .note-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 0.5rem;
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    transition: border-color 0.15s;
-  }
-
-  .note-card:hover {
-    border-color: rgba(255,255,255,0.25);
-  }
-
   .note-card-header {
     margin-bottom: 0.25rem;
-  }
-
-  .note-card-title {
-    font-size: 1rem;
-    margin-bottom: 0;
-  }
-
-  .note-card-body {
-    flex: 1;
-    font-size: 0.9rem;
   }
 </style>
 
