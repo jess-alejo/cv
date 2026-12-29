@@ -55,7 +55,7 @@ export const config: CmsConfig = {
             { name: 'url', label: 'URL', ...url },
           ],
         },
-        { name: 'body', label: 'Body', widget: 'markdown', required: false, hint: 'Optional. Shown on the Posts page after the outline.' },
+        { name: 'body', label: 'Body', widget: 'markdown', required: false, hint: "Optional. Shown on the post's own page after the outline." },
       ],
     },
     {
