@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import FormattedDate from '../../components/FormattedDate.astro';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<PageLayout title={post.data.title}>
+  <article class="text-break">
+    <FormattedDate date={post.data.date} />
+    <h3 class="resume-position-title mt-1 mb-2">{post.data.title}</h3>
+    <p>{post.data.hook}</p>
+    <ul>
+      {post.data.outline.map((point) => <li>{point}</li>)}
+    </ul>
+    <Content />
+    <h4 class="h6">Sources</h4>
+    <ul class="list-unstyled small">
+      {post.data.sources.map((source) => (
+        <li>
+          <a href={source.url} target="_blank">
+            <i class="bi bi-link-45deg me-1"></i>{source.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </article>
+  <a href="/posts"><i class="bi bi-chevron-left" aria-hidden="true"></i> All posts</a>
+</PageLayout>
