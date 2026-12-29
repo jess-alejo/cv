@@ -6,7 +6,7 @@ import { getPosts } from '../../lib/posts';
 
 // Later pages live at /posts/page/2, because /posts/2 could be a post titled "2"
 export const getStaticPaths = (async ({ paginate }) => {
-  const pages = paginate(await getPosts(), { pageSize: 9 });
+  const pages = paginate(await getPosts(), { pageSize: 10 });
   return pages.map(({ params, props }) => ({
     params: { page: params.page && `page/${params.page}` },
     props,
@@ -23,7 +23,7 @@ const pageUrl = (number: number) => (number === 1 ? '/posts' : `/posts/page/${nu
   ) : (
     <div class="row g-4">
       {page.data.map((post) => (
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6">
           <PostCard {post} />
         </div>
       ))}

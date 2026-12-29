@@ -3,8 +3,8 @@ import PostCard from '../components/PostCard.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import { getPosts } from '../lib/posts';
 
-const perPage = 3;
-const posts = (await getPosts()).slice(0, 9);
+const perPage = 4;
+const posts = (await getPosts()).slice(0, 8);
 ---
 <PageLayout title="JEA - Software Developer">
   {posts.length === 0 ? (
@@ -27,7 +27,7 @@ const posts = (await getPosts()).slice(0, 9);
 
       <div class="row g-4">
         {posts.map((post, index) => (
-          <div class="col-12 col-md-6 col-lg-4" data-post hidden={index >= perPage}>
+          <div class="col-12 col-md-6" data-post hidden={index >= perPage}>
             <PostCard {post} heading="h4" />
           </div>
         ))}
