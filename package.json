@@ -27,6 +27,7 @@
   "homepage": "https://github.com/jess-alejo/cv#readme",
   "dependencies": {
     "@astrojs/mdx": "^5.0.3",
+    "@sveltia/cms": "5.26.2",
     "astro": "^6.1.7"
   },
   "devDependencies": {
